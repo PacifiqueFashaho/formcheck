@@ -1,0 +1,14 @@
+assignment_id,visit_no,status
+HH002,1,complete
+1,1,complete
+HH004,1,incomplete
+"  HH001  ",1,complete
+HH002,1,complete
+HH999,1,complete
+HH005,1,incomplete
+HH005,2,complete
+HH006,1,complete
+"",1,complete
+"   ",1,incomplete
+HH007,1,pending
+hh008,1,complete

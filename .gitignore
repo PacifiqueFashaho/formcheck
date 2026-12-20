@@ -1,0 +1,51 @@
+# Survey inputs, local reports and archives. Keep real data outside the repo.
+data/
+private/
+imports/
+exports/
+reports/
+*.[cC][sS][vV]
+*.[tT][sS][vV]
+*.[xX][lL][sS]
+*.[xX][lL][sS][xXmM]
+*.[oO][dD][sS]
+*.jsonl
+*.ndjson
+*.sqlite*
+*.db
+*.zip
+*.7z
+*.gz
+
+# Only these five synthetic fixtures belong in examples.
+/examples/*
+!/examples/expected.csv
+!/examples/submissions.csv
+!/examples/expected-results.json
+!/examples/roster.csv
+!/examples/visits.csv
+
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Test profiles, screenshots and generated files
+/.formcheck-*/
+.formcheck-*.png
+node_modules/
+coverage/
+*.log
+*.tmp
+*.bak
+
+# Editor and operating system files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

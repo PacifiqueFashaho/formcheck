@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "expected_records": 13,
+    "submission_records": 13,
+    "distinct_expected_ids": 10,
+    "distinct_submitted_ids": 9,
+    "ids_in_both": 7,
+    "groups_by_outcome": {
+      "complete": 2,
+      "incomplete": 1,
+      "unknown_status": 1,
+      "missing": 3,
+      "multiple_submissions": 2,
+      "ambiguous_assignment": 1,
+      "unexpected": 2
+    }
+  },
+  "invalid_id_rows": {
+    "expected": [10, 11],
+    "submissions": [10, 11]
+  },
+  "groups": [
+    {
+      "id": "HH001",
+      "expected_rows": [1],
+      "submission_rows": [4],
+      "outcome": "complete"
+    },
+    {
+      "id": "HH002",
+      "expected_rows": [2],
+      "submission_rows": [1, 5],
+      "outcome": "multiple_submissions"
+    },
+    {
+      "id": "HH003",
+      "expected_rows": [3],
+      "submission_rows": [],
+      "outcome": "missing"
+    },
+    {
+      "id": "HH004",
+      "expected_rows": [4],
+      "submission_rows": [3],
+      "outcome": "incomplete"
+    },
+    {
+      "id": "HH005",
+      "expected_rows": [5],
+      "submission_rows": [7, 8],
+      "outcome": "multiple_submissions"
+    },
+    {
+      "id": "001",
+      "expected_rows": [6],
+      "submission_rows": [],
+      "outcome": "missing"
+    },
+    {
+      "id": "1",
+      "expected_rows": [7],
+      "submission_rows": [2],
+      "outcome": "complete"
+    },
+    {
+      "id": "HH006",
+      "expected_rows": [8, 9],
+      "submission_rows": [9],
+      "outcome": "ambiguous_assignment"
+    },
+    {
+      "id": "HH007",
+      "expected_rows": [12],
+      "submission_rows": [12],
+      "outcome": "unknown_status"
+    },
+    {
+      "id": "HH008",
+      "expected_rows": [13],
+      "submission_rows": [],
+      "outcome": "missing"
+    },
+    {
+      "id": "HH999",
+      "expected_rows": [],
+      "submission_rows": [6],
+      "outcome": "unexpected"
+    },
+    {
+      "id": "hh008",
+      "expected_rows": [],
+      "submission_rows": [13],
+      "outcome": "unexpected"
+    }
+  ]
+}
