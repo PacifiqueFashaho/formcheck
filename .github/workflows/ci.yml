@@ -1,0 +1,42 @@
+name: FormCheck CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node.js 24, Edge and Chrome
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Check out FormCheck
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Run Node.js tests
+        run: node --test
+
+      - name: Check the dashboard in Edge
+        run: node browser/run.mjs
+
+      - name: Check the dashboard in Chrome
+        shell: pwsh
+        run: |
+          $chrome = @(
+            "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
+            "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe"
+          ) | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+          if (!$chrome) { throw "Chrome is missing from the runner." }
+          $env:FORMCHECK_BROWSER = $chrome
+          node browser/run.mjs
