@@ -9,10 +9,9 @@ function check(condition, label) {
 }
 const tick = () => new Promise(resolve => setTimeout(resolve, 20));
 async function waitFor(test, name) {
-  // Virtual timers can run ahead of background threads in headless browsers.
   for (let i = 0; i < 400; i++) {
     if (test()) return;
-    await fetch("/wait");
+    await tick();
   }
   throw new Error("Timed out waiting for " + name);
 }
@@ -449,4 +448,6 @@ try {
   output.textContent = "PASS " + checks.length + " browser checks\n" + checks.join("\n");
 } catch (error) {
   output.textContent = "FAIL after " + checks.length + " checks: " + error.message + "\n" + error.stack;
+} finally {
+  await fetch("/done");
 }
