@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08776a">
+  <title>FormCheck · Survey reconciliation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script type="module" src="./src/dashboard.mjs"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3 9 8 11 5-2 8-6 8-11V5Z"/><path d="m8.5 12 2.5 2.5 5-5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+    <symbol id="sheet" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h8"/></symbol>
+    <symbol id="sample-icon" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></symbol>
+    <symbol id="clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 11h8m-8 5h6"/></symbol>
+    <symbol id="files" viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="15" rx="2"/><path d="M16 21H5a2 2 0 0 1-2-2V7m9 1h5m-5 5h5"/></symbol>
+    <symbol id="match" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 1 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="m7 8 5-5 5 5M7 16l5 5 5-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V5q0-2 2-2h5l2 3h7q2 0 2 2v2M3 19l3-9h16l-3 10H4q-1 0-1-1Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="top"><div class="wrap bar">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36">
+      <rect width="40" height="40" rx="11" fill="#08776a"/>
+      <path d="M23 10H12v20h16v-9" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m17 18 4 4 10-11" fill="none" stroke="#b7f5c7" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>FormCheck</div>
+    <span class="privacy"><svg aria-hidden="true"><use href="#shield"/></svg>Local processing</span>
+    <button id="guide" class="quiet"><svg aria-hidden="true"><use href="#book"/></svg>Guide</button>
+    <button id="clear" class="quiet"><svg aria-hidden="true"><use href="#trash"/></svg>Clear session</button>
+  </div></header>
+
+  <main id="main" class="wrap" tabindex="-1" aria-labelledby="pageTitle">
+    <div class="heading">
+      <div class="intro">
+        <div class="title"><h1 id="pageTitle">Survey reconciliation</h1>
+          <span id="sample" hidden><svg aria-hidden="true"><use href="#sample-icon"/></svg>Sample data</span>
+          <span id="customCodes" hidden>Custom status codes</span>
+        </div>
+        <div id="sources" hidden>
+          <span><svg aria-hidden="true"><use href="#sheet"/></svg><span class="sr">Assignments file</span><bdi id="leftName"></bdi></span>
+          <span class="separator" aria-hidden="true">/</span>
+          <span><svg aria-hidden="true"><use href="#sheet"/></svg><span class="sr">Submissions file</span><bdi id="rightName"></bdi></span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="edit" hidden><svg aria-hidden="true"><use href="#settings"/></svg>Edit inputs</button>
+        <button id="start" class="primary"><svg aria-hidden="true"><use href="#plus"/></svg>New check</button>
+      </div>
+    </div>
+    <div id="notice" role="status" class="sr"></div>
+    <noscript>Enable JavaScript to use the local dashboard.</noscript>
+    <section id="empty" class="panel blank" hidden>
+      <svg aria-hidden="true"><use href="#files"/></svg><h2>Compare two CSV files</h2>
+      <p>Start a new check with an assignment list and a submission export, or try the synthetic survey round.</p>
+      <button id="loadSample"><svg aria-hidden="true"><use href="#sample-icon"/></svg>Load sample data</button>
+    </section>
+
+    <div id="results" hidden>
+      <section class="metrics" aria-label="Survey summary">
+        <article class="panel metric"><span class="tile blue"><svg aria-hidden="true"><use href="#clipboard"/></svg></span>
+          <h2>Assignments</h2><strong id="assignments"></strong><p id="assigned"></p></article>
+        <article class="panel metric"><span class="tile purple"><svg aria-hidden="true"><use href="#files"/></svg></span>
+          <h2>Submissions</h2><strong id="visits"></strong><p id="submitted"></p></article>
+        <article class="panel metric"><span class="tile cyan"><svg aria-hidden="true"><use href="#match"/></svg></span>
+          <h2>Matched IDs</h2><strong id="matches"></strong><p id="coverage"></p></article>
+        <article class="panel metric"><span class="tile green"><svg aria-hidden="true"><use href="#done"/></svg></span>
+          <h2>Complete</h2><strong id="complete"></strong><p>Single complete matches</p></article>
+      </section>
+      <div class="layout">
+        <section class="panel chart" aria-labelledby="breakdown">
+          <h2 id="breakdown">Findings by type</h2>
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true" id="arcs"></svg>
+            <div><strong id="total"></strong><span id="totalLabel">Findings</span></div>
+          </div>
+          <ul id="legend"></ul>
+          <div class="export">
+            <a id="exportSummary" download="formcheck-summary.csv" aria-describedby="exportHint"><svg aria-hidden="true"><use href="#download"/></svg>Export summary CSV</a>
+            <p id="exportHint">Full round · Counts only</p>
+          </div>
+        </section>
+        <section class="panel queue" aria-labelledby="queueTitle">
+          <div class="queue-heading">
+            <h2 id="queueTitle" tabindex="-1">Review findings</h2>
+            <button id="expandAll" class="quiet"><svg aria-hidden="true"><use href="#expand"/></svg><span>Expand page</span></button>
+          </div>
+          <div id="filters" role="group" aria-label="Filter findings">
+            <label class="search">Search assignment IDs
+              <svg aria-hidden="true"><use href="#search"/></svg>
+              <input id="idSearch" type="search" autocomplete="off" spellcheck="false" autocapitalize="off"
+                aria-describedby="searchHint" placeholder="Enter part of an ID">
+            </label>
+            <label class="type-filter">Finding type
+              <select id="findingType"></select>
+            </label>
+            <button id="resetFilters" class="quiet">Clear filters</button>
+            <p id="searchHint">IDs are case-sensitive. Filters apply to this table only.</p>
+          </div>
+          <p id="noMatches" role="status"></p>
+          <div id="clean" class="blank" hidden><svg aria-hidden="true"><use href="#done"/></svg><h3></h3><p></p></div>
+          <table id="table">
+            <caption class="sr">Findings with data row numbers, excluding headers. Expand a finding for the reason and next step.</caption>
+            <thead><tr><th scope="col">Assignment ID</th><th scope="col">Finding</th><th scope="col">Assignment rows</th><th scope="col">Submission rows</th><th scope="col"><span class="sr">Details</span></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div id="paging">
+            <span id="range" role="status" aria-atomic="true"></span>
+            <nav class="pager" aria-label="Findings pages"><button id="prev" aria-label="Previous page"><svg aria-hidden="true"><use href="#right"/></svg></button>
+              <span id="page"></span>
+              <button id="next" aria-label="Next page"><svg aria-hidden="true"><use href="#right"/></svg></button></nav>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="setup" aria-labelledby="setupTitle">
+    <form id="inputForm" autocomplete="off">
+      <div class="dialog-title"><h2 id="setupTitle">New check</h2><button class="close quiet" type="button" aria-label="Close setup"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+      <p>Choose two UTF-8 CSVs from the same round. Map each required field to a separate column. Only the visit number is optional.</p>
+      <div id="slots"></div>
+      <details class="slot" id="codePanel">
+        <summary>Interview status codes <span id="codeMode">Default</span></summary>
+        <p id="codeHint">Enter one code per line in each list. Match the survey’s capitalization. Blank or unlisted responses need review.</p>
+        <div class="code-fields">
+          <label>Complete codes
+            <textarea id="completeCodes" rows="3" aria-describedby="codeHint" spellcheck="false" autocapitalize="off"></textarea>
+          </label>
+          <label>Incomplete codes
+            <textarea id="incompleteCodes" rows="3" aria-describedby="codeHint" spellcheck="false" autocapitalize="off"></textarea>
+          </label>
+        </div>
+        <button type="button" id="restoreCodes" class="quiet">Restore defaults</button>
+      </details>
+      <p id="stopped" role="status"></p>
+      <div id="problem" role="alert" tabindex="-1"></div>
+      <div class="dialog-end"><button type="button" class="close">Cancel</button><button class="primary" id="run">Run check</button></div>
+    </form>
+    <section id="running" hidden>
+      <h2 id="runningTitle">Checking this round</h2>
+      <p id="stage" role="status" aria-atomic="true"></p>
+      <progress id="progress" aria-label="Completed stages" aria-describedby="stage"></progress>
+      <p>Processing stays on this device. You can cancel and keep your inputs.</p>
+      <div class="dialog-end"><button type="button" id="cancelCheck">Cancel check</button></div>
+    </section>
+  </dialog>
+  <dialog id="help" aria-labelledby="guideTitle">
+    <div class="dialog-title"><h2 id="guideTitle">Dashboard guide</h2><button class="close quiet" aria-label="Close guide"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <h3>1. Choose files and columns</h3>
+    <p>Use New check for a fresh pair or Edit inputs to revisit a mapping. Assignments list expected IDs. Submissions record visits. Only exact standard headers are preselected. Visit number is optional.</p>
+    <p>Run check shows the current stage. Choose Cancel check or press Escape to stop and return to your inputs. Your last report stays available until a new check finishes.</p>
+    <h3>2. Read the counts</h3>
+    <p>File totals include blank IDs. Matched IDs occur in both files. Complete requires one assignment and one submission with a recognized completion code. Under Edit inputs, open Interview status codes to change the defaults (<code>complete</code> and <code>incomplete</code>). Include each accepted spelling on its own line. New checks start with the defaults.</p>
+    <h3>3. Investigate findings</h3>
+    <p>Select a row or focus its arrow and press Enter or Space. Expand page opens all findings on this page. Row numbers start at 1 after each header. Each unresolved ID has one finding. Blank IDs have one per record. A repeat can be a return visit, and a missing submission may still be waiting to sync.</p>
+    <p>Search for part of an ID with the same capitalization. Choose a finding type to narrow the list. To see blank IDs, clear the search and choose Blank ID.</p>
+    <h3>4. Export counts</h3>
+    <p>Export summary CSV includes the full round, even when you filter the table. It omits IDs and file names. Small counts can still be sensitive. Clear session leaves downloaded files on your device.</p>
+    <h3>Local processing</h3>
+    <p>Your files are read in this tab. FormCheck does not upload them or save a history. IDs are visible on screen. Choose Clear session before sharing the device. Switching tabs keeps this round open. Navigating away can clear it.</p>
+  </dialog>
+</body>
+</html>
