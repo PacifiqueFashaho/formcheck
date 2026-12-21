@@ -4,11 +4,13 @@
 
 FormCheck helps survey supervisors find missing interviews, repeated submissions and ID conflicts before closing a survey round. It compares an assignment list with a submission export on your computer. You can review individual findings in a browser or get counts from the command line.
 
+[Try the FormCheck live demo](https://pacifiquefashaho.me/formcheck/) with synthetic survey data. It opens in your browser without any installation.
+
 **Why compare IDs?** The sample has 13 assignments and 13 submissions. The totals look balanced, yet three assigned IDs have no submission and two submitted IDs are unexpected. FormCheck points to the source records and suggests what to check next.
 
 ## Quick start
 
-You need Node.js (tested with 24.24.0) and a browser that supports module Web Workers. The local server uses `import.meta.main`. There are no packages to install, build steps or accounts. Once you have the files and runtime, FormCheck works offline.
+To run FormCheck locally, you need Node.js (tested with 24.24.0) and a browser that supports module Web Workers. The local server uses `import.meta.main`. There are no packages to install, build steps or accounts. Once you have the files and runtime, FormCheck works offline.
 
 From the project folder, run
 
