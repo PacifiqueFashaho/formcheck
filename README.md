@@ -1,6 +1,7 @@
 # FormCheck
 
 [![FormCheck CI status on main](https://github.com/PacifiqueFashaho/formcheck/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PacifiqueFashaho/formcheck/actions/workflows/ci.yml)
+[![Latest FormCheck release](https://img.shields.io/github/v/release/PacifiqueFashaho/formcheck)](https://github.com/PacifiqueFashaho/formcheck/releases/latest)
 
 FormCheck helps survey supervisors find missing interviews, repeated submissions and ID conflicts before closing a survey round. It compares an assignment list with a submission export on your computer. You can review individual findings in a browser or get counts from the command line.
 
