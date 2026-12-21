@@ -1,5 +1,7 @@
 # FormCheck
 
+[![FormCheck CI status on main](https://github.com/PacifiqueFashaho/formcheck/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PacifiqueFashaho/formcheck/actions/workflows/ci.yml)
+
 FormCheck helps survey supervisors find missing interviews, repeated submissions and ID conflicts before closing a survey round. It compares an assignment list with a submission export on your computer. You can review individual findings in a browser or get counts from the command line.
 
 **Why compare IDs?** The sample has 13 assignments and 13 submissions. The totals look balanced, yet three assigned IDs have no submission and two submitted IDs are unexpected. FormCheck points to the source records and suggests what to check next.
