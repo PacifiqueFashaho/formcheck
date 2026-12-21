@@ -16,22 +16,27 @@ const generator = await readFile(join(root, "bench/round.mjs"));
 const assets = dashboardServer();
 const testPolicy = dashboardPolicy.replace("frame-ancestors 'none'", "frame-ancestors 'self'");
 let unexpectedRequest = false;
+let finishPage;
 // Only this test server permits framing the app for exact viewport sizes.
 const server = createServer((req, res) => {
   // Flag unexpected traffic without retaining paths or file contents.
   if (req.method !== "GET" || req.url.includes("?") || req.headers["content-length"] ||
       req.headers["transfer-encoding"]) unexpectedRequest = true;
   if (req.url === "/") {
-    res.writeHead(200, { "Content-Type": "text/html" }).end(
-      '<!doctype html><meta charset="utf-8"><output>Waiting</output>' +
-      '<iframe width="1200" height="860" src="/dashboard"></iframe><script type="module" src="/checks.mjs"></script>');
+    // --dump-dom captures the page on load. Run the module while the document
+    // is streaming and finish the response only once the checks have settled.
+    res.writeHead(200, { "Content-Type": "text/html" });
+    res.write('<!doctype html><meta charset="utf-8"><output>Waiting</output>' +
+      '<iframe width="1200" height="860" src="/dashboard"></iframe>' +
+      '<script type="module" async src="/checks.mjs"></script>');
+    finishPage = () => res.end();
   } else if (req.url === "/dashboard") {
     res.writeHead(200, { "Content-Type": "text/html", "Content-Security-Policy": testPolicy }).end(html);
   } else if (req.url === "/bench/round.mjs") {
     res.writeHead(200, { "Content-Type": "text/javascript" }).end(generator);
-  } else if (req.url === "/wait") {
-    // Use a real clock while waiting for asynchronous file reads and worker messages.
-    setTimeout(() => res.writeHead(204, { "Cache-Control": "no-store" }).end(), 10);
+  } else if (req.url === "/done") {
+    res.writeHead(204).end();
+    finishPage?.();
   } else if (req.url === "/checks.mjs") {
     res.writeHead(200, { "Content-Type": "text/javascript" }).end(checks);
   } else {
@@ -48,7 +53,7 @@ try {
   const { stdout } = await promisify(execFile)(edge, [
     "--headless", "--no-first-run", "--no-default-browser-check", "--disable-background-networking",
     "--disable-component-update", "--disable-sync", "--disable-extensions", "--user-data-dir=" + profile,
-    "--virtual-time-budget=60000", "--dump-dom", "http://127.0.0.1:" + server.address().port + "/",
+    "--dump-dom", "http://127.0.0.1:" + server.address().port + "/",
   ], { windowsHide: true, timeout: 35000 });
   const result = stdout.match(/<output>(.*?)<\/output>/s)?.[1];
   if (unexpectedRequest) throw new Error("Unexpected dashboard request during the local checks.");
